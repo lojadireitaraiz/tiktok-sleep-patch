@@ -75,9 +75,9 @@ export function loadCart(): CartState {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     const pix = s.pix && s.pix.pix && Date.now() - (s.pix.createdAt || 0) < PIX_TTL_MS ? s.pix : null;
-    return { items: Array.isArray(s.items) ? s.items : [], coupon: normalizeCoupon(s.coupon), cep: s.cep || "", pix };
+    return { items: Array.isArray(s.items) ? s.items : [], coupon: "coupon" in s ? normalizeCoupon(s.coupon) : "PRIMEIRA15", cep: s.cep || "", pix };
   } catch {
-    return { items: [], coupon: null, cep: "", pix: null };
+    return { items: [], coupon: "PRIMEIRA15", cep: "", pix: null };
   }
 }
 
