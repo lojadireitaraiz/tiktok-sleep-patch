@@ -13,6 +13,22 @@ const recompute = (b: { products: { price: number; quantity: number }[]; shippin
   Math.round((b.products.reduce((s, p) => s + p.price * p.quantity, 0) + (b.shippingFee ?? 0) - (b.discount ?? 0)) * 100) / 100;
 
 describe("VizzionPay Pix charge", () => {
+  it("sends all three kits as PatchSleep for Pix and card", () => {
+    const order = buildOrder([
+      { id: "kit-1", qty: 1 }, { id: "kit-2", qty: 1 }, { id: "kit-3", qty: 1 },
+    ], { cep: "01310100" });
+    const expected = [
+      "PatchSleep (1 Pacote · 48 Adesivos)",
+      "PatchSleep (2 Pacotes · 96 Adesivos)",
+      "PatchSleep (3 Pacotes · 144 Adesivos)",
+    ];
+    const pix = pixReceiveBody(order, input, "PS1", hook);
+    const card = cardReceiveBody(order, input, "PS1", hook,
+      { number: "4111111111111111", holderName: "MARIA SOUZA", expiryMonth: "08", expiryYear: "2031", cvv: "123" }, 1, "200.1.2.3");
+    expect(pix.products.map((product) => product.name)).toEqual(expected);
+    expect(card.products.map((product) => product.name)).toEqual(expected);
+  });
+
   it("1 pacote + frete is charged R$68,90 with R$9,90 shipping", () => {
     const body = pixReceiveBody(buildOrder([{ id: "kit-1", qty: 1 }], { cep: "01310100" }), input, "PS1", hook);
     expect(body.amount).toBe(68.9);

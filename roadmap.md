@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Use PatchSleep without a space for all three cart kits and VizzionPay product names
+
 - [x] Remove the search (magnifying glass) icon from the header on every page
 - [x] Remove the "Cabelo, Pele e Unha" category block the user marked on the home page
 - [x] Remove the three promo banners from the mobile menu drawer

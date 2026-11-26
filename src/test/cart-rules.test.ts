@@ -46,8 +46,8 @@ describe("cart rules", () => {
     expect(summarize([{ id: "kit-1", qty: 1 }]).installment).toBe(11.8);
   });
 
-  it("the 3 products are Patch Sleep with their kit image and card", () => {
-    expect(PRODUCT_NAME).toBe("Patch Sleep");
+  it("the 3 products are PatchSleep with their kit image and card", () => {
+    expect(PRODUCT_NAME).toBe("PatchSleep");
     expect(KITS.map((k: { option: string; price: number; image: string }) => [k.option, k.price, k.image])).toEqual([
       ["1 Mês", 59, "/images/adesivo-patch-sleep-principal.webp"],
       ["4 meses", 97, "/images/adesivo-patch-sleep-kit2.webp"],

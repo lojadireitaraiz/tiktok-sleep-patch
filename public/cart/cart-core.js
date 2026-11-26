@@ -3,7 +3,7 @@ export const FREE_SHIPPING_MIN = 97;
 export const FLAT_SHIPPING = 9.9;
 export const MAX_INSTALLMENTS = 5;
 export const COUPONS = { PRIMEIRA15: 0.15 };
-export const PRODUCT_NAME = "Patch Sleep";
+export const PRODUCT_NAME = "PatchSleep";
 
 export const KITS = [
   { id: "kit-1", option: "1 Mês", title: "1 Pacote", packs: 1, dose: "48 Adesivos", price: 59, oldPrice: 125, image: "/images/adesivo-patch-sleep-principal.webp" },
