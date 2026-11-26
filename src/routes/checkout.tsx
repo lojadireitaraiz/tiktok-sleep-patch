@@ -319,7 +319,7 @@ function CheckoutPage() {
     loading,
     coupon: cart?.coupon ?? null,
     onQty: (id: string, qty: number) => setCart((c) => (c ? { ...c, items: setQty(c.items, id, qty) } : c)),
-    onCoupon: (code: string | null) => setCart((c) => (c ? { ...c, coupon: code } : c)),
+    onCoupon: (code: string | null) => setCart((c) => (c ? { ...c, coupon: code ?? "" } : c)),
   };
 
   const updateCard = (name: keyof CardForm, raw: string) => {

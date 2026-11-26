@@ -10,7 +10,7 @@ const load = () => {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     const pix = s.pix && s.pix.pix && Date.now() - (s.pix.createdAt || 0) < PIX_TTL_MS ? s.pix : null;
-    return { items: Array.isArray(s.items) ? s.items : [], coupon: "coupon" in s ? normalizeCoupon(s.coupon) : "PRIMEIRA15", cep: s.cep || "", pix };
+    return { items: Array.isArray(s.items) ? s.items : [], coupon: s.coupon === "" ? "" : normalizeCoupon(s.coupon) || "PRIMEIRA15", cep: s.cep || "", pix };
   } catch {
     return { items: [], coupon: "PRIMEIRA15", cep: "", pix: null };
   }
@@ -250,7 +250,7 @@ function onDrawerClick(e) {
     case "upsell": state.items = addItem(state.items, UPSELL_ID); commit(); break;
     case "frete": ui.freteOpen = !ui.freteOpen; ui.cepError = ""; render(); root.querySelector('[name="cep"]')?.focus(); break;
     case "cupom": ui.cupomOpen = !ui.cupomOpen; ui.couponError = ""; render(); root.querySelector('[name="coupon"]')?.focus(); break;
-    case "rm-coupon": state.coupon = null; commit(); break;
+    case "rm-coupon": state.coupon = ""; commit(); break;
     case "checkout": save(); location.href = "/checkout"; break;
     case "back": ui.view = "cart"; render(); break;
     case "copy-pix": copyPix(); break;
