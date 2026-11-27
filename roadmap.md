@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Protect TikTok Ads token and send InitiateCheckout on checkout entry and Purchase when Pix is generated
+
 - [x] Use PatchSleep without a space for all three cart kits and VizzionPay product names
 
 - [x] Remove the search (magnifying glass) icon from the header on every page
