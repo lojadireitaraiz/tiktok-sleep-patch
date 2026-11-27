@@ -1,5 +1,6 @@
 import { injectGoogleTag } from "@/lib/google-tag";
 import { injectXPixel } from "@/lib/x-pixel";
+import { injectTikTokPixel } from "@/lib/tiktok-pixel";
 
 // Serves the store's original HTML pages (copied verbatim from the source site) as raw responses.
 const pages = {
@@ -26,7 +27,7 @@ export function injectCart(html: string): string {
 
 export async function servePage(name: PageName): Promise<Response> {
   const mod = await pages[name]();
-  return new Response(injectXPixel(injectGoogleTag(injectCart(mod.default))), {
+  return new Response(injectTikTokPixel(injectXPixel(injectGoogleTag(injectCart(mod.default)))), {
     headers: { "content-type": "text/html; charset=utf-8" },
   });
 }

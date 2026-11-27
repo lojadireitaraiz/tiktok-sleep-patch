@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { X_PIXEL_SCRIPT } from "../lib/x-pixel";
+import { TIKTOK_PIXEL_SCRIPT } from "../lib/tiktok-pixel";
 import { GA_INLINE_SCRIPT, GA_SCRIPT_SRC } from "../lib/google-tag";
 
 function NotFoundComponent() {
@@ -111,6 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: GA_INLINE_SCRIPT }} />
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: X_PIXEL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: TIKTOK_PIXEL_SCRIPT }} />
       </head>
       <body>
         {children}
