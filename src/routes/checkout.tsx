@@ -7,6 +7,7 @@ import { CheckoutFooter, CheckoutHeader, Field, PixIcon, StepCard, type StepStat
 import { PaidScreen, ThreeDSScreen, type ThreeDS } from "@/components/checkout/CardScreens";
 import { PixScreen } from "@/components/checkout/PixScreen";
 import { threeDsParams } from "@/lib/vizzionpay";
+import { tikTokClickId, trackPixGenerated, trackTikTokBrowser } from "@/lib/tiktok-tracking";
 import { Button } from "@/components/ui/button";
 import { BUMP, MAX_INSTALLMENTS, formatBRL, isValidCep, loadCart, readTracking, saveCart, setQty, summarize, thumb, type CartState } from "@/lib/cart";
 import { CARD_MASKS, MASKS, cardBrand, cardForGateway, emptyCard, emptyForm, validateAddress, validateCard, validateIdentity, type CardErrors, type CardForm, type CheckoutForm, type FieldErrors } from "@/lib/checkout-form";
@@ -73,6 +74,20 @@ function CheckoutPage() {
   }, [cart]);
 
   // X pixel: one event each time the checkout page is opened (once per page load).
+  const tikTokFired = useRef(false);
+  useEffect(() => {
+    if (!cart || tikTokFired.current) return;
+    tikTokFired.current = true;
+    const eventId = crypto.randomUUID();
+    const s = summarize(cart.items, { coupon: cart.coupon, cep: cart.cep });
+    const properties = { currency: "BRL" as const, value: s.total, contents: s.lines.map((l) => ({ content_id: l.id, content_name: l.kit.title, price: l.kit.price, quantity: l.qty })) };
+    trackTikTokBrowser("InitiateCheckout", eventId, properties);
+    void fetch("/api/public/tiktok-checkout", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ eventId, items: cart.items, coupon: cart.coupon, cep: cart.cep, ttclid: tikTokClickId() }),
+    }).catch(() => { /* tracking must never interrupt checkout */ });
+  }, [cart]);
+
   const xFired = useRef(false);
   useEffect(() => {
     if (!cart || xFired.current) return;
@@ -268,7 +283,7 @@ function CheckoutPage() {
             city: form.city.trim(),
             state: form.state.trim(),
           },
-          tracking: readTracking(),
+          tracking: { ...readTracking(), ttclid: tikTokClickId() },
           ...(method === "card"
             ? {
                 card: cardForGateway(card),
@@ -305,6 +320,7 @@ function CheckoutPage() {
         throw new Error("Não foi possível processar o cartão agora. Tente novamente.");
       }
       if (!res.ok || !data.pix) throw new Error(data.error || "Não foi possível concluir o pagamento agora. Tente novamente.");
+      trackPixGenerated(data, { currency: "BRL", value: data.amount, contents: summary.lines.map((l) => ({ content_id: l.id, content_name: l.kit.title, price: l.kit.price, quantity: l.qty })) });
       setCart({ items: [], coupon: null, cep: "", pix: { ...data, email: form.email.trim(), createdAt: Date.now() } });
       window.scrollTo({ top: 0 });
     } catch (err) {

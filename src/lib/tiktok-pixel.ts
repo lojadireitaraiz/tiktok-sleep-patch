@@ -8,6 +8,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
   ttq.load('${TIKTOK_PIXEL_ID}');
   ttq.page();
+  try { var clickId = new URLSearchParams(w.location.search).get('ttclid'); if(clickId) w.sessionStorage.setItem('ps-tiktok-ttclid', clickId.slice(0,200)); } catch(e) {}
 }(window, document, 'ttq');`;
 
 const HEAD_TAG = `<!-- TikTok Pixel Code Start --><script>${TIKTOK_PIXEL_SCRIPT}</script><!-- TikTok Pixel Code End -->`;

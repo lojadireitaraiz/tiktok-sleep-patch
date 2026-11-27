@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import qrcode from "qrcode-generator";
 import { z } from "zod";
 import { sendXPurchase } from "@/lib/x-conversions";
+import { buildTikTokPayload, sendTikTokEvent, tikTokRequestUser } from "@/lib/tiktok-events";
 import { VIZZIONPAY_API, cardOutcome, cardReceiveBody, pixReceiveBody, screenStatus, vizzionHeaders } from "@/lib/vizzionpay";
 // @ts-expect-error plain browser module without type declarations
 import { buildOrder, isValidCpf, isValidPhone, isValidCep, normalizeCoupon, MAX_INSTALLMENTS } from "../../../../public/cart/cart-core.js";
@@ -179,7 +180,13 @@ export const Route = createFileRoute("/api/public/payment")({
         } catch {
           /* the copy-and-paste code still works without the image */
         }
-        await firePurchase(transaction);
+        await Promise.all([
+          firePurchase(transaction),
+          sendTikTokEvent(process.env["TIKTOK_ACCESS_TOKEN"], buildTikTokPayload("Purchase", `pix-${transaction}`, {
+            currency: "BRL", value: amount,
+            contents: (order.products as { code: string; name: string; unit_price: number; quantity: number }[]).map((p) => ({ content_id: p.code, content_name: p.name, price: p.unit_price / 100, quantity: p.quantity })),
+          }, `${origin}/checkout`, tikTokRequestUser(request, parsed.data.tracking?.["ttclid"]))),
+        ]);
         const expiresAt = typeof data.pix?.expiresAt === "string" ? data.pix.expiresAt : null;
         return json({ transaction, code, amount, status: screenStatus(data.transactionStatus ?? data.status), pix, qrSvg, expiresAt });
       },

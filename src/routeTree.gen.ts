@@ -27,6 +27,7 @@ import { Route as TermosECondicoesRouteImport } from './routes/termos-e-condicoe
 import { Route as DownloadAnimacaoRouteImport } from './routes/download/animacao'
 import { Route as ApiPublicPaymentRouteImport } from './routes/api/public/payment'
 import { Route as ApiPublicPaymentStatusRouteImport } from './routes/api/public/payment-status'
+import { Route as ApiPublicTiktokCheckoutRouteImport } from './routes/api/public/tiktok-checkout'
 import { Route as ApiPublicVizzionpayWebhookRouteImport } from './routes/api/public/vizzionpay-webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -119,6 +120,11 @@ const ApiPublicPaymentStatusRoute = ApiPublicPaymentStatusRouteImport.update({
   path: '/api/public/payment-status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTiktokCheckoutRoute = ApiPublicTiktokCheckoutRouteImport.update({
+  id: '/api/public/tiktok-checkout',
+  path: '/api/public/tiktok-checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVizzionpayWebhookRoute =
   ApiPublicVizzionpayWebhookRouteImport.update({
     id: '/api/public/vizzionpay-webhook',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/download/animacao': typeof DownloadAnimacaoRoute
   '/api/public/payment': typeof ApiPublicPaymentRoute
   '/api/public/payment-status': typeof ApiPublicPaymentStatusRoute
+  '/api/public/tiktok-checkout': typeof ApiPublicTiktokCheckoutRoute
   '/api/public/vizzionpay-webhook': typeof ApiPublicVizzionpayWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/download/animacao': typeof DownloadAnimacaoRoute
   '/api/public/payment': typeof ApiPublicPaymentRoute
   '/api/public/payment-status': typeof ApiPublicPaymentStatusRoute
+  '/api/public/tiktok-checkout': typeof ApiPublicTiktokCheckoutRoute
   '/api/public/vizzionpay-webhook': typeof ApiPublicVizzionpayWebhookRoute
 }
 export interface FileRoutesById {
@@ -188,6 +196,7 @@ export interface FileRoutesById {
   '/download/animacao': typeof DownloadAnimacaoRoute
   '/api/public/payment': typeof ApiPublicPaymentRoute
   '/api/public/payment-status': typeof ApiPublicPaymentStatusRoute
+  '/api/public/tiktok-checkout': typeof ApiPublicTiktokCheckoutRoute
   '/api/public/vizzionpay-webhook': typeof ApiPublicVizzionpayWebhookRoute
 }
 export interface FileRouteTypes {
@@ -211,6 +220,7 @@ export interface FileRouteTypes {
     | '/download/animacao'
     | '/api/public/payment'
     | '/api/public/payment-status'
+    | '/api/public/tiktok-checkout'
     | '/api/public/vizzionpay-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/download/animacao'
     | '/api/public/payment'
     | '/api/public/payment-status'
+    | '/api/public/tiktok-checkout'
     | '/api/public/vizzionpay-webhook'
   id:
     | '__root__'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/download/animacao'
     | '/api/public/payment'
     | '/api/public/payment-status'
+    | '/api/public/tiktok-checkout'
     | '/api/public/vizzionpay-webhook'
   fileRoutesById: FileRoutesById
 }
@@ -275,6 +287,7 @@ export interface RootRouteChildren {
   DownloadAnimacaoRoute: typeof DownloadAnimacaoRoute
   ApiPublicPaymentRoute: typeof ApiPublicPaymentRoute
   ApiPublicPaymentStatusRoute: typeof ApiPublicPaymentStatusRoute
+  ApiPublicTiktokCheckoutRoute: typeof ApiPublicTiktokCheckoutRoute
   ApiPublicVizzionpayWebhookRoute: typeof ApiPublicVizzionpayWebhookRoute
 }
 
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tiktok-checkout': {
+      id: '/api/public/tiktok-checkout'
+      path: '/api/public/tiktok-checkout'
+      fullPath: '/api/public/tiktok-checkout'
+      preLoaderRoute: typeof ApiPublicTiktokCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/vizzionpay-webhook': {
       id: '/api/public/vizzionpay-webhook'
       path: '/api/public/vizzionpay-webhook'
@@ -435,6 +455,7 @@ const rootRouteChildren: RootRouteChildren = {
   DownloadAnimacaoRoute: DownloadAnimacaoRoute,
   ApiPublicPaymentRoute: ApiPublicPaymentRoute,
   ApiPublicPaymentStatusRoute: ApiPublicPaymentStatusRoute,
+  ApiPublicTiktokCheckoutRoute: ApiPublicTiktokCheckoutRoute,
   ApiPublicVizzionpayWebhookRoute: ApiPublicVizzionpayWebhookRoute,
 }
 export const routeTree = rootRouteImport
